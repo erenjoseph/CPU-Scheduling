@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduling Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CPU Scheduling Simulator</h1>
+            <p class="subtitle">Visualize FCFS, SJF, and Priority algorithms</p>
+        </header>
+
+        <main class="dashboard">
+            <!-- Left Column: Inputs -->
+            <section class="panel input-section">
+                <h2>1. Add Processes</h2>
+                <form id="process-form">
+                    <div class="form-group">
+                        <label for="pid">Process ID</label>
+                        <input type="text" id="pid" placeholder="e.g., P1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="arrival-time">Arrival Time (AT)</label>
+                        <input type="number" id="arrival-time" min="0" value="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="burst-time">Burst Time (BT)</label>
+                        <input type="number" id="burst-time" min="1" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="priority">Priority <span class="tooltip" title="Lower number = Higher Priority (for Priority Scheduling)">ℹ️</span></label>
+                        <input type="number" id="priority" min="1" value="1" placeholder="Lower is higher priority">
+                    </div>
+                    <button type="submit" class="btn primary-btn">+ Add Process</button>
+                </form>
+
+                <div class="process-list-container">
+                    <h3>Current Processes</h3>
+                    <table id="process-table">
+                        <thead>
+                            <tr>
+                                <th>PID</th>
+                                <th>AT</th>
+                                <th>BT</th>
+                                <th>Priority</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="process-table-body">
+                            <!-- Process rows will be added here -->
+                        </tbody>
+                    </table>
+                    <button id="clear-all-btn" class="btn danger-btn ghost">Clear All</button>
+                </div>
+            </section>
+
+            <!-- Right Column: Controls & Visualization -->
+            <section class="panel simulation-section">
+                <h2>2. Run Simulation</h2>
+                <div class="controls">
+                    <div class="form-group">
+                        <label for="algorithm">Select Algorithm</label>
+                        <select id="algorithm">
+                            <option value="FCFS">First-Come, First-Served (FCFS)</option>
+                            <option value="SJF">Shortest Job First (SJF) - Non-Preemptive</option>
+                            <option value="PRIORITY">Priority - Non-Preemptive</option>
+                        </select>
+                    </div>
+                    <button id="simulate-btn" class="btn simulate-btn">▶ Simulate</button>
+                </div>
+
+                <div class="visualization-container">
+                    <h3>Gantt Chart</h3>
+                    <div id="gantt-chart" class="gantt-chart">
+                        <!-- Gantt blocks will be generated here -->
+                        <div class="placeholder-text">Run simulation to view Gantt chart</div>
+                    </div>
+                    <div id="gantt-timeline" class="gantt-timeline">
+                        <!-- Time markers will be generated here -->
+                    </div>
+                </div>
+
+                <div class="results-container">
+                    <h3>Simulation Results</h3>
+                    <table id="results-table">
+                        <thead>
+                            <tr>
+                                <th>PID</th>
+                                <th>Arrival Time</th>
+                                <th>Burst Time</th>
+                                <th>Completion Time</th>
+                                <th>Turnaround Time</th>
+                                <th>Waiting Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-table-body">
+                            <!-- Results will be displayed here -->
+                        </tbody>
+                    </table>
+
+                    <div class="averages">
+                        <div class="metric">
+                            <span class="label">Average Turnaround Time:</span>
+                            <span class="value" id="avg-tat">0.00</span>
+                        </div>
+                        <div class="metric">
+                            <span class="label">Average Waiting Time:</span>
+                            <span class="value" id="avg-wt">0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Discussion Section for Priority algorithm effects -->
+                <div id="algorithm-insights" class="insights-panel hidden">
+                    <h3>🎓 Algorithm Insights</h3>
+                    <p id="insight-text"></p>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
